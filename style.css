@@ -86,8 +86,9 @@ textarea:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
   outline: 2px solid #0b6e7f;
-  border-color: #0b6e7f;
+  border-color: #0b6e7f; 
 }
+
 
 #comments-note {
   font-size: 0.85rem;
@@ -110,4 +111,27 @@ button {
 
 button:hover {
   background-color: #095866;
+}
+
+/* ---------- Admin table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+th {
+  background-color: #f0f6f8;
+  color: #0b6e7f;
+}
+
+tbody tr:hover {
+  background-color: #f7fbfc;
 }

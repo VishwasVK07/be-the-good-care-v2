@@ -1,6 +1,6 @@
 // 1. Connect to Supabase (copy the same two values from script.js)
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_ANON_KEY_HERE";
+ const SUPABASE_URL = "https://vyyunthmzdpzveizboxz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_k7RCfRLbY5qKUmW33H62iA_L-3UWpHh";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -10,11 +10,61 @@ const dashboardSection = document.getElementById("dashboard-section");
 const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
 const logoutButton = document.getElementById("logout-button");
+const statsBody = document.getElementById("stats-body");
+async function loadDashboard() {
+  const { data: responses, error } = await db
+    .from("responses")
+    .select("provider_id, rating, providers(name, role)");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  // Add up ratings for each provider
+  const totals = {};
+
+  responses.forEach(function (response) {
+    const id = response.provider_id;
+
+    if (!totals[id]) {
+      totals[id] = {
+        name: response.providers.role + " " + response.providers.name,
+        sum: 0,
+        count: 0
+      };
+    }
+
+    totals[id].sum += response.rating;
+    totals[id].count += 1;
+  });
+
+  // Draw one table row per provider
+  statsBody.innerHTML = "";
+
+  Object.values(totals).forEach(function (provider) {
+    const row = document.createElement("tr");
+    const average = (provider.sum / provider.count).toFixed(1);
+
+    addCell(row, provider.name);
+    addCell(row, average);
+    addCell(row, provider.count);
+
+    statsBody.appendChild(row);
+  });
+}
+
+function addCell(row, text) {
+  const cell = document.createElement("td");
+  cell.textContent = text;
+  row.appendChild(cell);
+}
 
 // 3. Two helpers that switch which section is visible
 function showDashboard() {
   loginSection.hidden = true;
   dashboardSection.hidden = false;
+  loadDashboard();
 }
 
 function showLogin() {
@@ -31,7 +81,7 @@ async function checkSession() {
   } else {
     showLogin();
   }
-}
+ }
 
 checkSession();
 

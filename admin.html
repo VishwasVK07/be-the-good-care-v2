@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -38,7 +38,17 @@
     <!-- Shown only after a successful login -->
     <section id="dashboard-section" hidden>
       <h2>Welcome</h2>
-      <p>You are logged in. Stats will appear here soon.</p>
+      <h3>Ratings by Provider</h3>
+<table id="stats-table">
+  <thead>
+    <tr>
+      <th>Provider</th>
+      <th>Average rating</th>
+      <th>Responses</th>
+    </tr>
+  </thead>
+  <tbody id="stats-body"></tbody>
+</table>
       <button type="button" id="logout-button">Log Out</button>
     </section>
 
