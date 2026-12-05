@@ -18,12 +18,13 @@ A web app where patients anonymously rate the healthcare professional who cared 
 - **Dynamic provider list:** the dropdown is loaded from the database, so staff can be added without touching the code.
 - **Password-protected admin page:** only a logged-in admin can read responses.
 - **Database-level security:** Row Level Security rules let the public submit responses but never read them.
+- **Admin dashboard:** shows the average rating and number of responses for each provider.
 
 ## Tech Stack
 
 - HTML, CSS, and vanilla JavaScript (no framework)
 - [Supabase](https://supabase.com/): PostgreSQL database, authentication, and Row Level Security
-- Deployment: Vercel or Netlify _(planned)_
+- Deployment: Vercel (auto-deploys on every push to `main`)
 
 ## How It Works
 
