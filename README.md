@@ -2,7 +2,7 @@
 
 A web app where patients anonymously rate the healthcare professional who cared for them, and clinic managers can log in to review the results.
 
-**Live demo:** _coming soon_
+**Live demo:** [patient-feedback-app-opal.vercel.app](https://patient-feedback-app-opal.vercel.app)
 
 <!-- Add a screenshot here once you have one:
 ![Survey form](screenshots/survey-form.png)
@@ -109,9 +109,9 @@ create policy "Admins can read responses"
 - [x] Patient survey form
 - [x] Cloud database and security rules
 - [x] Admin login
-- [ ] Admin dashboard: average rating and response count per provider
+- [x] Admin dashboard: average rating and response count per provider
 - [ ] Admin dashboard: recent comments
-- [ ] Live deployment
+- [x] Live deployment
 
 ## Possible Future Improvements
 
