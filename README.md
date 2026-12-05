@@ -4,9 +4,11 @@ A web app where patients anonymously rate the healthcare professional who cared 
 
 **Live demo:** [patient-feedback-app-opal.vercel.app](https://patient-feedback-app-opal.vercel.app)
 
-<!-- Add a screenshot here once you have one:
-![Survey form](screenshots/survey-form.png)
--->
+## Screenshots
+
+![Patient survey form](screenshots/survey-form.png)
+
+![Admin dashboard](screenshots/admin-dashboard.png)
 
 ## Features
 
